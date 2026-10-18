@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jerry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         HOME
+    ====================================== -->
+    <main class="home">
+
+        <!-- 左侧 -->
+        <div class="home-content">
+
+            <h1>Jerry</h1>
+
+            <p class="subtitle">
+                I wrote these before you ever knew they existed.
+            </p>
+
+            <button class="open-button">
+                OPEN
+            </button>
+
+        </div>
+
+
+        <!-- 右侧 -->
+        <div class="right-stage">
+
+            <!-- 星轨 -->
+            <div class="orbit orbit-1"></div>
+            <div class="orbit orbit-2"></div>
+            <div class="orbit orbit-3"></div>
+            <div class="orbit orbit-4"></div>
+
+            <!-- 星点 -->
+            <span class="star star-1"></span>
+            <span class="star star-2"></span>
+            <span class="star star-3"></span>
+            <span class="star star-4"></span>
+            <span class="star star-5"></span>
+            <span class="star star-6"></span>
+
+            <!-- 歌词区 -->
+            <section class="lyric-panel">
+
+                <p class="song-label">MASTERMIND</p>
+                <p class="song-artist">for the night sky and everything unsaid</p>
+
+                <p class="lyric-line lyric-small">
+                    Your favorite line can go here.
+                </p>
+
+                <p class="lyric-line lyric-small">
+                    Or something only the two of you understand.
+                </p>
+
+                <p class="lyric-line lyric-main">
+                    Checkmate, I couldn't lose
+                </p>
+
+                <p class="lyric-line lyric-mid">
+                    Put your own words here,
+                </p>
+
+                <p class="lyric-line lyric-mid">
+                    and let this page keep them quietly.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =====================================
+         CALENDAR PAGE
+    ====================================== -->
+    <section class="calendar-page">
+
+        <div class="calendar-header">
+
+            <p class="archive-label">
+                JERRY'S ARCHIVE
+            </p>
+
+            <div class="month-navigation">
+
+                <button class="month-button prev-month">
+                    ←
+                </button>
+
+                <div class="month-title">
+                    <h2 class="current-month">October</h2>
+                    <p class="current-year">2026</p>
+                </div>
+
+                <button class="month-button next-month">
+                    →
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="calendar">
+
+            <div class="weekdays">
+                <span>SUN</span>
+                <span>MON</span>
+                <span>TUE</span>
+                <span>WED</span>
+                <span>THU</span>
+                <span>FRI</span>
+                <span>SAT</span>
+            </div>
+
+            <div class="days"></div>
+
+        </div>
+
+        <p class="calendar-note">
+            Some days were worth keeping.
+        </p>
+
+    </section>
+
+
+
+    <!-- =====================================
+         DIARY PAGE
+    ====================================== -->
+    <section class="diary-page">
+
+        <button class="back-button">
+            ← BACK
+        </button>
+
+        <article class="diary">
+
+            <p class="diary-date"></p>
+
+            <h2 class="diary-title"></h2>
+
+            <div class="diary-content"></div>
+
+            <p class="diary-ending">
+                Written before you knew this place existed.
+            </p>
+
+        </article>
+
+    </section>
+
+
+
+    <!-- =====================================
+         JS
+    ====================================== -->
+    <script src="diaries.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,174 +1,100 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jerry</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#EDEAE4">
+    <title>Jerry — a book of ordinary days</title>
+    <meta name="description" content="A private book of days, quietly kept.">
+    <link rel="stylesheet" href="storybook.css">
 </head>
-
 <body>
-
-    <!-- =====================================
-         HOME
-    ====================================== -->
-    <main class="home">
-
-        <!-- 左侧 -->
-        <div class="home-content">
-
-            <h1>Jerry</h1>
-
-            <p class="subtitle">
-                I wrote these before you ever knew they existed.
-            </p>
-
-            <button class="open-button">
-                OPEN
-            </button>
-
+    <section class="intro-screen" aria-label="For my love, Jerry. Per il mio amore, Jerry.">
+        <div class="intro-landscape" aria-hidden="true"></div>
+        <div class="intro-inner">
+            <p class="intro-overline">A BOOK OF DAYS / DEDICATION</p>
+            <svg class="signature signature-en" viewBox="0 0 789 155" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(26 0) rotate(-4 20 75) scale(1 1)"><path d="M 15 96 Q 19 59 16 23" pathLength="1" style="--delay:0.650s;--duration:0.091s;stroke-width:3.4"/><path d="M 9 27 Q 32 17 52 22" pathLength="1" style="--delay:0.741s;--duration:0.086s;stroke-width:2.3"/><path d="M 18 57 Q 31 51 43 54" pathLength="1" style="--delay:0.827s;--duration:0.091s;stroke-width:2.3"/></g><g transform="translate(84 3) rotate(3 20 75) scale(1 0.94)"><path d="M 23 51 C 3 45 -2 92 18 92 C 39 94 43 55 23 51" pathLength="1" style="--delay:0.917s;--duration:0.198s;stroke-width:3.4"/></g><g transform="translate(128 -2) rotate(-2 20 75) scale(1 1.04)"><path d="M 9 91 Q 14 69 9 51" pathLength="1" style="--delay:1.116s;--duration:0.082s;stroke-width:3.4"/><path d="M 12 68 Q 24 43 35 53" pathLength="1" style="--delay:1.197s;--duration:0.091s;stroke-width:2.3"/></g><g transform="translate(167 2) rotate(4 20 75) scale(1 0.97)"></g><g transform="translate(196 -3) rotate(0 20 75) scale(1 1.02)"><path d="M 7 91 Q 12 73 6 53" pathLength="1" style="--delay:1.288s;--duration:0.082s;stroke-width:3.4"/><path d="M 10 65 C 27 35 34 52 28 90" pathLength="1" style="--delay:1.370s;--duration:0.116s;stroke-width:2.3"/><path d="M 29 66 C 48 39 55 51 50 92" pathLength="1" style="--delay:1.486s;--duration:0.116s;stroke-width:2.3"/></g><g transform="translate(260 1) rotate(-3 20 75) scale(1 1)"><path d="M 6 52 Q 2 94 27 80" pathLength="1" style="--delay:1.603s;--duration:0.082s;stroke-width:3.4"/><path d="M 32 52 C 35 107 22 131 4 126" pathLength="1" style="--delay:1.684s;--duration:0.125s;stroke-width:2.3"/></g><g transform="translate(305 0) rotate(2 20 75) scale(1 0.94)"></g><g transform="translate(334 3) rotate(-4 20 75) scale(1 1.04)"><path d="M 10 22 Q 20 64 11 91 Q 17 95 24 89" pathLength="1" style="--delay:1.809s;--duration:0.151s;stroke-width:3.4"/></g><g transform="translate(363 -2) rotate(3 20 75) scale(1 0.97)"><path d="M 23 51 C 3 45 -2 92 18 92 C 39 94 43 55 23 51" pathLength="1" style="--delay:1.960s;--duration:0.198s;stroke-width:3.4"/></g><g transform="translate(407 2) rotate(-2 20 75) scale(1 1.02)"><path d="M 4 52 Q 6 77 18 92 Q 31 75 35 50" pathLength="1" style="--delay:2.159s;--duration:0.142s;stroke-width:3.4"/></g><g transform="translate(451 -3) rotate(4 20 75) scale(1 1)"><path d="M 6 73 Q 38 75 30 55 C 17 36 -3 83 16 91 Q 27 96 37 88" pathLength="1" style="--delay:2.301s;--duration:0.233s;stroke-width:3.4"/></g><g transform="translate(494 1) rotate(0 20 75) scale(1 0.94)"><path d="M 9 94 Q 10 106 3 111" pathLength="1" style="--delay:2.534s;--duration:0.091s;stroke-width:3.4"/></g><g transform="translate(516 0) rotate(-3 20 75) scale(1 1.04)"></g><g transform="translate(545 3) rotate(2 20 75) scale(1 0.97)"><path d="M 6 26 Q 29 21 46 25" pathLength="1" style="--delay:2.624s;--duration:0.086s;stroke-width:3.4"/><path d="M 36 25 Q 43 119 12 107 Q 2 101 8 91" pathLength="1" style="--delay:2.710s;--duration:0.155s;stroke-width:2.3"/></g><g transform="translate(599 -2) rotate(-4 20 75) scale(1 1.02)"><path d="M 6 73 Q 38 75 30 55 C 17 36 -3 83 16 91 Q 27 96 37 88" pathLength="1" style="--delay:2.866s;--duration:0.233s;stroke-width:3.4"/></g><g transform="translate(642 2) rotate(3 20 75) scale(1 1)"><path d="M 9 91 Q 14 69 9 51" pathLength="1" style="--delay:3.098s;--duration:0.082s;stroke-width:3.4"/><path d="M 12 68 Q 24 43 35 53" pathLength="1" style="--delay:3.180s;--duration:0.091s;stroke-width:2.3"/></g><g transform="translate(681 -3) rotate(-2 20 75) scale(1 0.94)"><path d="M 9 91 Q 14 69 9 51" pathLength="1" style="--delay:3.271s;--duration:0.082s;stroke-width:3.4"/><path d="M 12 68 Q 24 43 35 53" pathLength="1" style="--delay:3.353s;--duration:0.091s;stroke-width:2.3"/></g><g transform="translate(720 1) rotate(4 20 75) scale(1 1.04)"><path d="M 6 52 Q 2 94 27 80" pathLength="1" style="--delay:3.443s;--duration:0.082s;stroke-width:3.4"/><path d="M 32 52 C 35 107 22 131 4 126" pathLength="1" style="--delay:3.525s;--duration:0.125s;stroke-width:2.3"/></g></svg>
+<svg class="signature signature-it" viewBox="0 0 974 155" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(26 0) rotate(-4 20 75) scale(1 1)"><path d="M 15 99 Q 19 58 15 24" pathLength="1" style="--delay:3.850s;--duration:0.071s;stroke-width:3.4"/><path d="M 13 25 C 57 11 61 58 19 60" pathLength="1" style="--delay:3.921s;--duration:0.091s;stroke-width:2.3"/></g><g transform="translate(84 3) rotate(3 20 75) scale(1 0.94)"><path d="M 6 73 Q 38 75 30 55 C 17 36 -3 83 16 91 Q 27 96 37 88" pathLength="1" style="--delay:4.012s;--duration:0.183s;stroke-width:3.4"/></g><g transform="translate(127 -2) rotate(-2 20 75) scale(1 1.04)"><path d="M 9 91 Q 14 69 9 51" pathLength="1" style="--delay:4.195s;--duration:0.064s;stroke-width:3.4"/><path d="M 12 68 Q 24 43 35 53" pathLength="1" style="--delay:4.259s;--duration:0.071s;stroke-width:2.3"/></g><g transform="translate(166 2) rotate(4 20 75) scale(1 0.97)"></g><g transform="translate(195 -3) rotate(0 20 75) scale(1 1.02)"><path d="M 11 54 Q 16 73 10 91" pathLength="1" style="--delay:4.330s;--duration:0.071s;stroke-width:3.4"/><path d="M 10 36 L 11 34" pathLength="1" style="--delay:4.401s;--duration:0.051s;stroke-width:2.3"/></g><g transform="translate(222 1) rotate(-3 20 75) scale(1 1)"><path d="M 10 22 Q 20 64 11 91 Q 17 95 24 89" pathLength="1" style="--delay:4.452s;--duration:0.118s;stroke-width:3.4"/></g><g transform="translate(251 0) rotate(2 20 75) scale(1 0.94)"></g><g transform="translate(280 3) rotate(-4 20 75) scale(1 1.04)"><path d="M 7 91 Q 12 73 6 53" pathLength="1" style="--delay:4.570s;--duration:0.064s;stroke-width:3.4"/><path d="M 10 65 C 27 35 34 52 28 90" pathLength="1" style="--delay:4.634s;--duration:0.091s;stroke-width:2.3"/><path d="M 29 66 C 48 39 55 51 50 92" pathLength="1" style="--delay:4.726s;--duration:0.091s;stroke-width:2.3"/></g><g transform="translate(344 -2) rotate(3 20 75) scale(1 0.97)"><path d="M 11 54 Q 16 73 10 91" pathLength="1" style="--delay:4.817s;--duration:0.071s;stroke-width:3.4"/><path d="M 10 36 L 11 34" pathLength="1" style="--delay:4.888s;--duration:0.051s;stroke-width:2.3"/></g><g transform="translate(371 2) rotate(-2 20 75) scale(1 1.02)"><path d="M 23 51 C 3 45 -2 92 18 92 C 39 94 43 55 23 51" pathLength="1" style="--delay:4.939s;--duration:0.156s;stroke-width:3.4"/></g><g transform="translate(415 -3) rotate(4 20 75) scale(1 1)"></g><g transform="translate(444 1) rotate(0 20 75) scale(1 0.94)"><path d="M 29 57 C 14 37 -2 77 9 89 Q 21 100 29 65" pathLength="1" style="--delay:5.094s;--duration:0.139s;stroke-width:3.4"/><path d="M 31 53 Q 25 76 34 94" pathLength="1" style="--delay:5.233s;--duration:0.071s;stroke-width:2.3"/></g><g transform="translate(489 0) rotate(-3 20 75) scale(1 1.04)"><path d="M 7 91 Q 12 73 6 53" pathLength="1" style="--delay:5.304s;--duration:0.064s;stroke-width:3.4"/><path d="M 10 65 C 27 35 34 52 28 90" pathLength="1" style="--delay:5.368s;--duration:0.091s;stroke-width:2.3"/><path d="M 29 66 C 48 39 55 51 50 92" pathLength="1" style="--delay:5.460s;--duration:0.091s;stroke-width:2.3"/></g><g transform="translate(553 3) rotate(2 20 75) scale(1 0.97)"><path d="M 23 51 C 3 45 -2 92 18 92 C 39 94 43 55 23 51" pathLength="1" style="--delay:5.551s;--duration:0.156s;stroke-width:3.4"/></g><g transform="translate(597 -2) rotate(-4 20 75) scale(1 1.02)"><path d="M 9 91 Q 14 69 9 51" pathLength="1" style="--delay:5.706s;--duration:0.064s;stroke-width:3.4"/><path d="M 12 68 Q 24 43 35 53" pathLength="1" style="--delay:5.771s;--duration:0.071s;stroke-width:2.3"/></g><g transform="translate(636 2) rotate(3 20 75) scale(1 1)"><path d="M 6 73 Q 38 75 30 55 C 17 36 -3 83 16 91 Q 27 96 37 88" pathLength="1" style="--delay:5.842s;--duration:0.183s;stroke-width:3.4"/></g><g transform="translate(679 -3) rotate(-2 20 75) scale(1 0.94)"><path d="M 9 94 Q 10 106 3 111" pathLength="1" style="--delay:6.024s;--duration:0.071s;stroke-width:3.4"/></g><g transform="translate(701 1) rotate(4 20 75) scale(1 1.04)"></g><g transform="translate(730 0) rotate(0 20 75) scale(1 0.97)"><path d="M 6 26 Q 29 21 46 25" pathLength="1" style="--delay:6.095s;--duration:0.068s;stroke-width:3.4"/><path d="M 36 25 Q 43 119 12 107 Q 2 101 8 91" pathLength="1" style="--delay:6.163s;--duration:0.122s;stroke-width:2.3"/></g><g transform="translate(784 3) rotate(-3 20 75) scale(1 1.02)"><path d="M 6 73 Q 38 75 30 55 C 17 36 -3 83 16 91 Q 27 96 37 88" pathLength="1" style="--delay:6.285s;--duration:0.183s;stroke-width:3.4"/></g><g transform="translate(827 -2) rotate(2 20 75) scale(1 1)"><path d="M 9 91 Q 14 69 9 51" pathLength="1" style="--delay:6.467s;--duration:0.064s;stroke-width:3.4"/><path d="M 12 68 Q 24 43 35 53" pathLength="1" style="--delay:6.531s;--duration:0.071s;stroke-width:2.3"/></g><g transform="translate(866 2) rotate(-4 20 75) scale(1 0.94)"><path d="M 9 91 Q 14 69 9 51" pathLength="1" style="--delay:6.602s;--duration:0.064s;stroke-width:3.4"/><path d="M 12 68 Q 24 43 35 53" pathLength="1" style="--delay:6.667s;--duration:0.071s;stroke-width:2.3"/></g><g transform="translate(905 -3) rotate(3 20 75) scale(1 1.04)"><path d="M 6 52 Q 2 94 27 80" pathLength="1" style="--delay:6.738s;--duration:0.064s;stroke-width:3.4"/><path d="M 32 52 C 35 107 22 131 4 126" pathLength="1" style="--delay:6.802s;--duration:0.098s;stroke-width:2.3"/></g></svg>
+            <p class="intro-undertext">a small place, kept for you</p>
         </div>
+        <button class="intro-skip" type="button" aria-label="跳过开场">SKIP ↗</button>
+    </section>
 
+    <main class="home" inert>
+        <section class="storybook-cover" id="cover" aria-labelledby="cover-title">
+            <img class="cover-photo" src="assets/woodland-cover.webp" alt="雾中的林间小径，一个遥远的背影走向树林深处。" fetchpriority="high" decoding="async">
+            <div class="cover-shade" aria-hidden="true"></div>
+            <header class="cover-header">
+                <a class="wordmark" href="#cover">Jerry<span>A PRIVATE BOOK OF DAYS</span></a>
+                <nav aria-label="封面导航"><a href="#kept">THE MARGINS</a><button type="button" data-open-archive>THE ARCHIVE ↗</button></nav>
+            </header>
+            <div class="home-content">
+                <p class="eyebrow">VOLUME I &nbsp; / &nbsp; BEGUN OCTOBER 2026</p>
+                <h1 id="cover-title" aria-label="Jerry"><svg class="cover-handwriting" viewBox="0 8 245 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(12 3) rotate(2 20 75) scale(1 0.97)"><path d="M 6 26 Q 29 21 46 25" pathLength="1"/><path d="M 36 25 Q 43 119 12 107 Q 2 101 8 91" pathLength="1"/></g><g transform="translate(66 -2) rotate(-4 20 75) scale(1 1.02)"><path d="M 6 73 Q 38 75 30 55 C 17 36 -3 83 16 91 Q 27 96 37 88" pathLength="1"/></g><g transform="translate(109 2) rotate(3 20 75) scale(1 1)"><path d="M 9 91 Q 14 69 9 51" pathLength="1"/><path d="M 12 68 Q 24 43 35 53" pathLength="1"/></g><g transform="translate(148 -3) rotate(-2 20 75) scale(1 0.94)"><path d="M 9 91 Q 14 69 9 51" pathLength="1"/><path d="M 12 68 Q 24 43 35 53" pathLength="1"/></g><g transform="translate(187 1) rotate(4 20 75) scale(1 1.04)"><path d="M 6 52 Q 2 94 27 80" pathLength="1"/><path d="M 32 52 C 35 107 22 131 4 126" pathLength="1"/></g></svg></h1>
+                <p class="cover-poem">Some things grow quietly.<br>Some stories wait to be found.</p>
+                <button class="open-button" type="button">OPEN THE BOOK <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="cover-footer"><span>01 / THE WOODS</span><a href="#kept">A LITTLE FURTHER DOWN ↓</a><span>WRITTEN QUIETLY. KEPT CLOSE.</span></div>
+        </section>
 
-        <!-- 右侧 -->
-        <div class="right-stage">
-
-            <!-- 星轨 -->
-            <div class="orbit orbit-1"></div>
-            <div class="orbit orbit-2"></div>
-            <div class="orbit orbit-3"></div>
-            <div class="orbit orbit-4"></div>
-
-            <!-- 星点 -->
-            <span class="star star-1"></span>
-            <span class="star star-2"></span>
-            <span class="star star-3"></span>
-            <span class="star star-4"></span>
-            <span class="star star-5"></span>
-            <span class="star star-6"></span>
-
-            <!-- 歌词区 -->
-            <section class="lyric-panel">
-
-                <p class="song-label">MASTERMIND</p>
-                <p class="song-artist">for the night sky and everything unsaid</p>
-
-                <p class="lyric-line lyric-small">
-                    Your favorite line can go here.
-                </p>
-
-                <p class="lyric-line lyric-small">
-                    Or something only the two of you understand.
-                </p>
-
-                <p class="lyric-line lyric-main">
-                    Checkmate, I couldn't lose
-                </p>
-
-                <p class="lyric-line lyric-mid">
-                    Put your own words here,
-                </p>
-
-                <p class="lyric-line lyric-mid">
-                    and let this page keep them quietly.
-                </p>
-
-            </section>
-
-        </div>
-
+        <section class="kept-section" id="kept" aria-labelledby="kept-title">
+            <div class="section-index"><span>02 / IN THE MARGINS</span><span>FIELD NOTES, WITHOUT A MAP</span></div>
+            <div class="kept-copy">
+                <p class="eyebrow">NOTHING EXTRAORDINARY. EVERYTHING WORTH KEEPING.</p>
+                <h2 id="kept-title">The days<br>we <em>kept.</em></h2>
+                <p class="subtitle">I wrote these before you ever knew they existed.</p>
+                <p class="original-note">A conversation. A long way home.<br>The little things that might have slipped away.</p>
+                <p class="original-note">I left them here, between the pages.</p>
+                <button class="text-link" type="button" data-open-archive>FIND A DAY <span aria-hidden="true">→</span></button>
+                <svg class="botanical" viewBox="0 0 120 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" stroke-width=".8" stroke-linecap="round"><path d="M 49 182 C 55 133 46 87 66 18 M 54 146 L 31 119 M 53 120 L 79 91 M 55 91 L 36 68 M 60 62 L 81 39"/><path d="M 31 119 C 10 118 12 98 17 94 C 30 95 36 106 31 119 Z M 79 91 C 99 87 102 70 97 64 C 85 67 76 80 79 91 Z M 36 68 C 18 66 18 51 23 46 C 34 47 41 59 36 68 Z M 81 39 C 96 33 94 18 90 15 C 80 19 76 29 81 39 Z M 66 18 C 59 10 63 3 68 2 C 76 9 73 17 66 18 Z"/></g></svg>
+            </div>
+            <figure class="kept-photo"><img src="assets/window-notes.webp" alt="旧木窗边的书本、信封和一枝干花，窗外是薄雾中的田野。" loading="lazy" decoding="async"><figcaption><span>AN UNFINISHED PAGE.</span><span>II.</span></figcaption></figure>
+            <p class="margin-line">a place for what remains.</p>
+        </section>
+        <footer class="book-colophon"><span>JERRY / PRIVATE ARCHIVE</span><p>Not every memory needs a witness.</p><a href="#cover">BACK TO THE COVER ↑</a></footer>
     </main>
 
-
-
-    <!-- =====================================
-         CALENDAR PAGE
-    ====================================== -->
-    <section class="calendar-page">
-
-        <div class="calendar-header">
-
-            <p class="archive-label">
-                JERRY'S ARCHIVE
-            </p>
-
+    <section class="calendar-page" aria-label="日记档案" inert>
+        <!-- Crop the supplied screenshot in the viewport, leaving its pixels unmodified. -->
+        <div class="calendar-atmosphere" aria-hidden="true">
+            <svg viewBox="0 368 1280 1648" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                <image href="assets/rural-road-reference.jpg" x="0" y="0" width="1280" height="2774"/>
+            </svg>
+        </div>
+        <header class="calendar-header">
+            <p class="archive-label">JERRY / THE COLLECTED DAYS</p>
+            <p class="chapter-label">CHAPTER I — THE ARCHIVE</p>
             <div class="month-navigation">
-
-                <button class="month-button prev-month">
-                    ←
-                </button>
-
-                <div class="month-title">
-                    <h2 class="current-month">October</h2>
-                    <p class="current-year">2026</p>
-                </div>
-
-                <button class="month-button next-month">
-                    →
-                </button>
-
+                <button class="month-button prev-month" type="button" aria-label="上个月">←</button>
+                <div class="month-title" aria-live="polite"><h2 class="current-month">October</h2><p class="current-year">2026</p></div>
+                <button class="month-button next-month" type="button" aria-label="下个月">→</button>
             </div>
-
+            <figure class="archive-inscription"><svg class="botanical" viewBox="0 0 120 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" stroke-width=".8" stroke-linecap="round"><path d="M 49 182 C 55 133 46 87 66 18 M 54 146 L 31 119 M 53 120 L 79 91 M 55 91 L 36 68 M 60 62 L 81 39"/><path d="M 31 119 C 10 118 12 98 17 94 C 30 95 36 106 31 119 Z M 79 91 C 99 87 102 70 97 64 C 85 67 76 80 79 91 Z M 36 68 C 18 66 18 51 23 46 C 34 47 41 59 36 68 Z M 81 39 C 96 33 94 18 90 15 C 80 19 76 29 81 39 Z M 66 18 C 59 10 63 3 68 2 C 76 9 73 17 66 18 Z"/></g></svg><blockquote>The light leaves early.<br>Some things stay.</blockquote></figure>
+            <p class="archive-caption">A small circle holds a written day.<br>Begin wherever you like.</p>
+        </header>
+        <div class="calendar-body">
+            <div class="calendar"><div class="weekdays"><span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span></div><div class="days"></div></div>
+            <p class="calendar-note">Some days were worth keeping.</p>
+            <figure class="archive-keepsake"><img src="assets/window-notes.webp" alt="旧木窗边的一本书和一封信。" loading="lazy"><figcaption>A NOTE LEFT AT THE WINDOW.</figcaption></figure>
         </div>
-
-        <div class="calendar">
-
-            <div class="weekdays">
-                <span>SUN</span>
-                <span>MON</span>
-                <span>TUE</span>
-                <span>WED</span>
-                <span>THU</span>
-                <span>FRI</span>
-                <span>SAT</span>
-            </div>
-
-            <div class="days"></div>
-
-        </div>
-
-        <p class="calendar-note">
-            Some days were worth keeping.
-        </p>
-
+        <span class="archive-folio" aria-hidden="true">I.</span>
     </section>
 
-
-
-    <!-- =====================================
-         DIARY PAGE
-    ====================================== -->
-    <section class="diary-page">
-
-        <button class="back-button">
-            ← BACK
-        </button>
-
+    <section class="diary-page" aria-label="日记阅读" inert>
+        <div class="entry-top"><button class="back-button" type="button">← BACK TO THE DAYS</button><span>JERRY / A PRIVATE PAGE</span></div>
         <article class="diary">
-
             <p class="diary-date"></p>
-
-            <h2 class="diary-title"></h2>
-
+            <h2 class="diary-title" tabindex="-1"></h2>
             <div class="diary-content"></div>
-
-            <p class="diary-ending">
-                Written before you knew this place existed.
-            </p>
-
+            <aside class="entry-marginalia" aria-label="页边题记"><span class="marginalia-mark" aria-hidden="true">—</span><blockquote>A little of this day,<br>still here.</blockquote><svg class="botanical" viewBox="0 0 120 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" stroke-width=".8" stroke-linecap="round"><path d="M 49 182 C 55 133 46 87 66 18 M 54 146 L 31 119 M 53 120 L 79 91 M 55 91 L 36 68 M 60 62 L 81 39"/><path d="M 31 119 C 10 118 12 98 17 94 C 30 95 36 106 31 119 Z M 79 91 C 99 87 102 70 97 64 C 85 67 76 80 79 91 Z M 36 68 C 18 66 18 51 23 46 C 34 47 41 59 36 68 Z M 81 39 C 96 33 94 18 90 15 C 80 19 76 29 81 39 Z M 66 18 C 59 10 63 3 68 2 C 76 9 73 17 66 18 Z"/></g></svg></aside>
+            <p class="entry-coda"></p>
+            <p class="diary-ending">Written before you knew this place existed.</p>
+            <nav class="entry-navigation" aria-label="切换日记"><button class="entry-previous" type="button" disabled></button><button class="entry-next" type="button" disabled></button></nav>
         </article>
-
+        <footer class="entry-folio">A BOOK OF ORDINARY DAYS <span>J.</span></footer>
     </section>
-
-
-
-    <!-- =====================================
-         JS
-    ====================================== -->
     <script src="diaries.js"></script>
+    <script src="story-notes.js"></script>
     <script src="script.js"></script>
-
 </body>
-
 </html>

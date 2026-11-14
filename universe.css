@@ -1,0 +1,172 @@
+/* =========================================
+   CELESTIAL EDITION · BLUE OUTSIDE, SILVER WITHIN
+   The approved opening has no rules in this stylesheet.
+========================================= */
+body { background: #03060c; }
+.home {
+    width: 100%;
+    height: 100svh;
+    min-height: 660px;
+    margin: 0;
+    padding: 80px clamp(36px, 6vw, 100px) 80px clamp(65px, 8.5vw, 150px);
+    border: 0;
+    z-index: 1;
+    isolation: isolate;
+    overflow: hidden;
+}
+.home::before { left: clamp(65px, 8.5vw, 150px); top: 8vh; color: rgba(224,234,247,.48); }
+.home::after { left: clamp(65px, 8.5vw, 150px); bottom: 8vh; background: rgba(224,234,247,.26); }
+.home-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: #03060c; }
+.home-sky img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.home-sky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(2,5,11,.25), rgba(2,5,11,.05) 48%, transparent 80%),
+        radial-gradient(ellipse at 68% 49%, rgba(1,4,10,.20), transparent 44%);
+}
+.home .cosmos-art, .home .right-stage::after { display: none; }
+.home .lyric-panel { text-shadow: 0 2px 14px #02060c; }
+.home .lyric-small { color: rgba(226,235,247,.52); }
+.home .lyric-mid { color: rgba(226,235,247,.42); }
+.home .song-label { color: rgba(226,235,247,.65); }
+.home .song-artist { color: rgba(226,235,247,.43); }
+.home .lyric-main { color: rgba(241,239,233,.78); }
+body.intro-finished .home-sky img { animation: none; transform: none; }
+.home.leave .home-sky img { animation-play-state: paused; }
+
+
+/* Full-screen particle cloud. Reading surfaces keep its brightest rim outside the type. */
+.archive-universe {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    background: #030303 url("assets/quiet-cosmos.webp") center / cover no-repeat;
+    filter: grayscale(1);
+    transition: opacity .9s ease, visibility .9s;
+}
+.archive-universe::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 47% 44%, rgba(0,0,0,.62) 5%, rgba(0,0,0,.40) 38%, rgba(0,0,0,.14) 85%);
+}
+body.in-archive .archive-universe { opacity: .82; visibility: visible; }
+.calendar-page { z-index: 2; background: transparent; }
+.calendar-header { border-right-color: rgba(241,239,233,.15); }
+.calendar-note, .weekdays { border-color: rgba(241,239,233,.20); }
+.calendar-page .kept-drawing { opacity: .65; }
+.calendar-page .archive-inscription blockquote { color: rgba(241,239,233,.72); }
+.calendar-page .days span:not(.diary-day):not(.before-jerry) { color: rgba(241,239,233,.42); }
+.diary-page { z-index: 3; background: rgba(3,3,3,.67); }
+.diary-content { color: rgba(241,239,233,.82); }
+.entry-marginalia { color: rgba(241,239,233,.50); }
+.entry-coda { color: rgba(241,239,233,.53); }
+body.in-archive { background: #030303; }
+@media (max-width: 980px) {
+    .home {
+        min-height: 100svh;
+        height: auto;
+        padding: 36px clamp(27px, 7vw, 68px) 65px;
+    }
+    .home::before, .home::after { left: clamp(27px, 7vw, 68px); }
+    .home::before { top: 33px; }
+    .home::after { bottom: 30px; }
+    .home-sky img { object-position: 73% center; }
+    .home-sky::after {
+        background: linear-gradient(180deg, rgba(2,5,11,.12), rgba(2,5,11,.30) 34%, rgba(2,5,11,.55) 64%, rgba(2,5,11,.10));
+    }
+    .home-content { margin-top: 116px; margin-bottom: 64px; }
+    .home .right-stage { min-height: 330px; overflow: visible; }
+    .home .lyric-panel { margin-top: 0; }
+    .archive-universe { background-position: 65% center; }
+    .archive-universe::after { background: radial-gradient(ellipse at 45% 42%, rgba(0,0,0,.64), rgba(0,0,0,.48) 40%, rgba(0,0,0,.20)); }
+    .diary-page { background: rgba(3,3,3,.73); }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.intro-finished .home-sky img { animation: none; }
+    .archive-universe { transition: none; }
+}
+
+/* =========================================
+   GLASS CONTROLS · REFLECTION / BODY / CONTACT SHADOW
+========================================= */
+:is(.open-button, .month-button, .back-button, .calendar-home, .entry-navigation button) {
+    --glass-tone: 29, 31, 35;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(235,241,250,.16);
+    border-top-color: rgba(245,248,255,.30);
+    border-left-color: rgba(245,248,255,.23);
+    border-radius: 15px;
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(239,246,255,.11), transparent 64%),
+        linear-gradient(145deg, rgba(var(--glass-tone),.76), rgba(var(--glass-tone),.42) 50%, rgba(8,10,14,.76));
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.16),
+        inset 1px 0 0 rgba(255,255,255,.035),
+        inset 0 -1px 1px rgba(0,0,0,.46),
+        1px 3px 5px rgba(0,0,0,.20),
+        3px 7px 18px rgba(0,0,0,.24);
+    -webkit-backdrop-filter: blur(12px) saturate(115%);
+    backdrop-filter: blur(12px) saturate(115%);
+    color: rgba(241,239,233,.84);
+    -webkit-tap-highlight-color: transparent;
+    transition: background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .16s ease, color .25s ease;
+}
+.home .open-button { --glass-tone: 15, 30, 48; border-radius: 999px; }
+:is(.open-button, .month-button, .back-button, .calendar-home, .entry-navigation button)::before {
+    content: "";
+    position: absolute;
+    inset: 1px 1px 48%;
+    border-radius: inherit;
+    background: linear-gradient(165deg, rgba(255,255,255,.075), transparent 80%);
+    pointer-events: none;
+}
+:is(.open-button, .month-button, .back-button, .calendar-home, .entry-navigation button)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: radial-gradient(rgba(255,255,255,.035) .6px, transparent .8px);
+    background-size: 3px 3px;
+    opacity: .38;
+    pointer-events: none;
+}
+.back-button, .calendar-home { width: fit-content; padding: 11px 18px; }
+.calendar-home { position: absolute; }
+.month-button { padding: 0; }
+.entry-navigation { border-top-color: rgba(241,239,233,.09); padding-top: 18px; }
+.entry-navigation button { padding: 13px 15px; min-height: 58px; }
+@media (hover: hover) {
+    :is(.open-button, .month-button, .back-button, .calendar-home, .entry-navigation button):hover:not(:disabled) {
+        border-color: rgba(239,245,255,.32);
+        color: var(--paper);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 -1px 1px rgba(0,0,0,.42), 2px 5px 10px rgba(0,0,0,.24), 4px 9px 24px rgba(0,0,0,.26);
+        transform: translateY(-1px);
+    }
+}
+:is(.open-button, .month-button, .back-button, .calendar-home, .entry-navigation button):active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,.35), inset 0 -1px 0 rgba(255,255,255,.06), 0 1px 3px rgba(0,0,0,.20);
+}
+.entry-navigation button:disabled { opacity: .28; box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
+@media (max-width: 600px) {
+    .month-button { border-radius: 12px; }
+    .entry-navigation button { padding: 12px 9px; border-radius: 13px; }
+}
+/* Keep entry navigation readable after 3D page turns, without a hover repaint. */
+.entry-navigation button {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: rgba(241,239,233,.95);
+    border-color: rgba(235,241,250,.25);
+}
+.entry-navigation button::before,
+.entry-navigation button::after { z-index: -1; }
+.entry-navigation button:disabled { opacity: .40; }

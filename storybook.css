@@ -1,0 +1,238 @@
+/* =========================================
+   JERRY · A BOOK FOUND IN THE WOODS
+   Local photography, system type, no framework.
+========================================= */
+:root { --paper:#edeae4; --ink:#33312e; --muted:#77766e; --rule:rgba(51,49,46,.22); --moss:#747665; --serif:Georgia,"Times New Roman",serif; --sans:Arial,"Helvetica Neue","Microsoft YaHei",sans-serif; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { background:var(--paper); color:var(--ink); font-family:var(--sans); min-height:100vh; overflow-x:hidden; }
+body::after { content:""; position:fixed; inset:0; z-index:70; pointer-events:none; opacity:.045; mix-blend-mode:multiply; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E"); }
+button,a { -webkit-tap-highlight-color:transparent; }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+a { color:inherit; text-decoration:none; }
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible { outline:1px solid currentColor; outline-offset:6px; }
+button:disabled { cursor:default; opacity:.28; }
+img { max-width:100%; display:block; }
+::selection { background:#ccc7bc; color:#222; }
+.eyebrow,.section-index,.cover-footer,.archive-label,.chapter-label,.archive-caption,.weekdays,.current-year,.diary-date,.entry-top,.entry-folio,.book-colophon>span,.book-colophon>a { font-size:8px; letter-spacing:2.2px; line-height:1.8; font-weight:400; }
+.botanical { width:80px; height:auto; color:var(--moss); }
+
+/* DEDICATION */
+.intro-screen { position:fixed; inset:0; display:grid; place-items:center; z-index:100; background:var(--paper); overflow:hidden; animation:introExit 1.8s cubic-bezier(.4,0,.2,1) 7.25s forwards; }
+.intro-screen[hidden] { display:none; }
+.intro-landscape { position:absolute; inset:0; background:linear-gradient(rgba(237,234,228,.88),rgba(237,234,228,.88)),url("assets/woodland-cover.webp") center/cover; }
+.intro-inner { position:relative; width:min(84vw,820px); text-align:center; }
+.intro-overline { font-size:7px; letter-spacing:3.5px; color:var(--muted); margin-bottom:35px; animation:develop 1.2s ease .2s both; }
+.signature { display:block; width:100%; height:auto; overflow:visible; }
+.signature-it { width:92%; margin:4px auto 0; opacity:.75; }
+.signature path { fill:none; stroke:rgba(51,49,46,.85); stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; animation:writeDedication var(--duration) linear var(--delay) both; }
+.intro-undertext { margin-top:28px; font:italic 12px var(--serif); color:var(--muted); animation:develop .9s ease 6.8s both; }
+.intro-skip { position:absolute; right:30px; bottom:26px; min-height:44px; padding:12px 4px; font-size:8px; letter-spacing:2px; color:var(--muted); }
+@keyframes writeDedication { to { stroke-dashoffset:0; } }
+@keyframes introExit { to { opacity:0; visibility:hidden; } }
+@keyframes develop { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+body:not(.intro-revealing):not(.intro-finished) .home { visibility:hidden; }
+
+/* THE COVER */
+.home { display:block; transition:opacity .8s ease; }
+.home.leave { opacity:0; }
+.storybook-cover { position:relative; min-height:760px; height:100svh; color:#edeae4; overflow:hidden; background:#4d514c; isolation:isolate; }
+.cover-photo,.cover-shade { position:absolute; inset:0; width:100%; height:100%; }
+.cover-photo { object-fit:cover; object-position:57% center; z-index:-2; }
+.cover-shade { background:linear-gradient(180deg,rgba(20,22,20,.28),transparent 35%,rgba(19,22,19,.14) 55%,rgba(18,21,18,.65)),linear-gradient(90deg,rgba(24,27,23,.14),transparent 65%); z-index:-1; }
+.cover-header { position:absolute; top:40px; left:7%; right:7%; display:flex; align-items:start; justify-content:space-between; }
+.wordmark { font:italic 25px var(--serif); }
+.wordmark span { display:block; margin-top:8px; font:6px var(--sans); letter-spacing:2px; }
+.cover-header nav { display:flex; gap:40px; align-items:center; font-size:7px; letter-spacing:2px; }
+.cover-header nav a,.cover-header nav button { min-height:44px; display:flex; align-items:center; font-size:7px; letter-spacing:2px; }
+.home-content { position:absolute; left:11%; bottom:16%; }
+.home-content .eyebrow { color:rgba(237,234,228,.72); font-size:7px; letter-spacing:3px; margin-bottom:35px; }
+h1 { font:italic 400 clamp(120px,13vw,205px)/.8 var(--serif); letter-spacing:-9px; margin-left:-8px; }
+.cover-poem { margin-top:32px; font:17px/1.7 var(--serif); color:rgba(237,234,228,.88); }
+.open-button,.text-link { min-height:44px; margin-top:30px; padding:12px 0 9px; border-bottom:1px solid currentColor; font:8px var(--sans); letter-spacing:2px; text-align:left; display:inline-flex; gap:45px; align-items:center; transition:gap .6s,color .6s; }
+.open-button:hover,.text-link:hover { gap:54px; }
+.cover-footer { position:absolute; bottom:31px; left:7%; right:7%; display:flex; justify-content:space-between; font-size:6px; letter-spacing:2px; color:rgba(237,234,228,.68); }
+
+/* THE MARGINS */
+.kept-section { position:relative; padding:60px 9% 110px; display:grid; grid-template-columns:1.05fr 1fr; column-gap:11%; }
+.section-index { grid-column:1/-1; display:flex; justify-content:space-between; border-top:1px solid var(--rule); padding-top:17px; margin-bottom:110px; font-size:7px; color:var(--muted); }
+.kept-copy { position:relative; padding:45px 0 100px; }
+.kept-copy .eyebrow { font-size:6px; letter-spacing:1.8px; margin-bottom:29px; }
+.kept-copy h2 { font:400 clamp(65px,6.5vw,98px)/1.01 var(--serif); letter-spacing:-4px; }
+.kept-copy h2 em { font-weight:400; }
+.subtitle { margin:32px 0 27px; max-width:275px; font:italic 15px/1.8 var(--serif); }
+.original-note { font:12px/2 var(--sans); margin-bottom:15px; color:#66665e; }
+.kept-copy .text-link { margin-top:20px; }
+.kept-copy .botanical { position:absolute; right:12px; bottom:30px; width:65px; transform:rotate(12deg); opacity:.65; }
+.kept-photo { margin-top:0; align-self:start; padding:13px 13px 0; border:1px solid rgba(51,49,46,.14); background:rgba(241,239,234,.38); transform:rotate(1deg); }
+.kept-photo img { width:100%; height:530px; object-fit:cover; filter:grayscale(1); }
+.kept-photo figcaption { display:flex; justify-content:space-between; padding:18px 2px; font-size:6px; letter-spacing:1.7px; color:var(--muted); }
+.margin-line { grid-column:1/-1; margin-top:65px; padding-left:53%; font:italic 16px var(--serif); color:var(--muted); }
+.book-colophon { margin:0 9%; padding:30px 0 40px; border-top:1px solid var(--rule); display:flex; justify-content:space-between; align-items:center; gap:20px; color:var(--muted); }
+.book-colophon>span,.book-colophon>a { font-size:6px; letter-spacing:1.5px; }
+.book-colophon p { font:italic 13px var(--serif); }
+
+/* THE CALENDAR / A SPREAD FROM THE BOOK */
+.calendar-page,.diary-page { position:fixed; inset:0; width:100%; height:100dvh; overflow-y:auto; background:var(--paper); opacity:0; visibility:hidden; transition:opacity .65s ease; scrollbar-width:thin; scrollbar-color:#b7b3a8 transparent; z-index:5; }
+.calendar-page.show,.diary-page.show { opacity:1; visibility:visible; }
+.calendar-page { padding:65px 9% 95px; display:grid; grid-template-columns:minmax(250px,.75fr) minmax(0,1.5fr); gap:7%; align-content:center; }
+.calendar-header { padding:0 35px 25px 0; border-right:1px solid var(--rule); }
+.archive-label { font-size:7px; letter-spacing:2.3px; margin-bottom:53px; }
+.chapter-label { font-size:6px; letter-spacing:1.8px; color:var(--muted); margin-bottom:21px; }
+.month-navigation { display:grid; grid-template-columns:40px 40px; gap:26px 15px; justify-content:start; }
+.month-title { grid-column:1/-1; grid-row:1; }
+.current-month { font:400 clamp(42px,4.4vw,64px)/1 var(--serif); letter-spacing:-3px; }
+.current-year { font-size:9px; letter-spacing:4px; margin-top:18px; color:var(--muted); }
+.month-button { width:40px; min-height:44px; border-bottom:1px solid var(--rule); font:20px var(--serif); transition:color .3s; }
+.prev-month { grid-column:1; grid-row:2; }.next-month { grid-column:2; grid-row:2; }
+.month-button:hover { color:#8c8b78; }
+.archive-inscription { margin-top:43px; position:relative; min-height:150px; }
+.archive-inscription .botanical { position:absolute; width:58px; right:0; top:-12px; opacity:.65; transform:rotate(10deg); }
+.archive-inscription blockquote { white-space:pre-line; font:italic 17px/1.65 var(--serif); max-width:190px; padding-right:20px; }
+.archive-caption { color:var(--muted); margin-top:8px; font-size:7px; letter-spacing:.4px; line-height:1.9; }
+.calendar-body { padding-top:4px; min-width:0; }
+.weekdays,.days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); text-align:center; }
+.weekdays { font-size:6px; letter-spacing:1.5px; padding-bottom:19px; margin-bottom:16px; border-bottom:1px solid var(--rule); color:var(--muted); }
+.days { row-gap:7px; }
+.days span { position:relative; display:flex; align-items:center; justify-content:center; height:58px; font:16px var(--serif); color:rgba(51,49,46,.46); }
+.days span.diary-day { width:42px; height:42px; margin:8px auto; border:1px solid rgba(51,49,46,.46); border-radius:50%; color:var(--ink); cursor:pointer; transition:border-color .4s,background .4s; }
+.days span.diary-day:hover { background:rgba(116,118,101,.08); border-color:var(--ink); }
+.days span.before-jerry { color:rgba(51,49,46,.17); }
+.days span.first-day::after { content:""; position:absolute; left:50%; bottom:4px; width:3px; height:3px; border-radius:50%; background:var(--ink); transform:translateX(-50%); }
+.calendar-note { white-space:pre-line; border-top:1px solid var(--rule); margin-top:20px; padding-top:15px; font:italic 12px/1.7 var(--serif); color:var(--muted); text-align:right; }
+.calendar-home { position:absolute; left:9%; bottom:29px; padding:12px 0; min-height:44px; border-bottom:1px solid var(--rule); font:7px var(--sans); letter-spacing:2px; }
+.archive-folio { position:absolute; right:9%; bottom:34px; font:italic 19px var(--serif); color:var(--muted); }
+
+/* THE ENTRY */
+.diary-page { padding:45px max(28px,calc((100vw - 1040px)/2)) 40px; }
+.entry-top { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--rule); padding-bottom:17px; margin-bottom:75px; font-size:6px; color:var(--muted); letter-spacing:1.8px; }
+.back-button { min-height:44px; font:7px var(--sans); letter-spacing:1.7px; }
+.diary { display:grid; grid-template-columns:145px minmax(0,550px); gap:0 90px; margin:0 auto; width:100%; }
+.diary-date { grid-column:1; grid-row:1; margin-top:12px; padding-top:15px; border-top:1px solid var(--rule); font-size:7px; line-height:2; letter-spacing:1.5px; }
+.diary-title { grid-column:2; font:400 clamp(38px,4vw,59px)/1.2 var(--serif); letter-spacing:-1.5px; margin-bottom:45px; overflow-wrap:anywhere; text-wrap:balance; }
+.diary-title:focus { outline:none; }
+.diary-title::after { content:""; display:block; width:30px; height:1px; background:#8c8b78; margin-top:30px; }
+.diary-content { grid-column:2; font:15px/2.1 var(--sans); color:#494943; letter-spacing:.2px; }
+.diary-content p { margin-bottom:25px; }
+.entry-marginalia { grid-column:1; grid-row:2 / span 2; align-self:start; font:italic 14px/1.9 var(--serif); color:var(--muted); }
+.marginalia-mark { display:block; margin-bottom:20px; }
+.entry-marginalia blockquote { white-space:pre-line; }
+.entry-marginalia .botanical { width:61px; margin:48px 0 0 15px; transform:rotate(-9deg); opacity:.65; }
+.entry-coda { grid-column:2; margin-top:40px; font:italic 18px/1.7 var(--serif); color:var(--moss); }
+.diary-ending { grid-column:2; margin-top:38px; padding-top:17px; border-top:1px solid var(--rule); font:italic 10px/1.8 var(--serif); color:var(--muted); }
+.entry-navigation { grid-column:2; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:31px; }
+.entry-navigation button { min-height:60px; border-top:1px solid var(--rule); font:10px/1.8 var(--sans); letter-spacing:.1px; text-align:left; }
+.entry-navigation .entry-next { text-align:right; }
+.entry-navigation button:hover:not(:disabled) { border-color:var(--ink); }
+.entry-folio { border-top:1px solid var(--rule); margin-top:90px; padding-top:20px; display:flex; justify-content:space-between; font-size:6px; color:var(--muted); }
+.entry-folio span { font:italic 23px var(--serif); letter-spacing:-2px; }
+
+/* MOBILE / A SMALLER BOOK */
+@media (max-width:980px) {
+    .cover-header { left:7%; right:7%; top:27px; }.cover-header nav { gap:22px; }
+    .cover-header nav a { display:none; }.wordmark { font-size:22px; }.wordmark span { font-size:5px; }
+    .storybook-cover { min-height:690px; }.home-content { left:9%; bottom:17%; }
+    h1 { font-size:clamp(110px,22vw,170px); letter-spacing:-6px; }
+    .cover-poem { font-size:15px; }.home-content .eyebrow { font-size:6px; letter-spacing:2px; }
+    .cover-footer { font-size:5px; }.cover-footer>span:last-child { display:none; }
+    .cover-photo { object-position:80% center; }
+    .kept-section { padding:40px 8% 70px; gap:40px; grid-template-columns:1fr 1fr; }
+    .section-index { margin-bottom:20px; font-size:6px; }.section-index>span:last-child { display:none; }
+    .kept-copy { padding:20px 0 100px; }.kept-copy h2 { font-size:65px; letter-spacing:-3px; }
+    .kept-copy .eyebrow { max-width:170px; line-height:1.9; }.kept-photo { margin-top:65px; padding:8px 8px 0; }.kept-photo img { height:390px; }
+    .margin-line { margin-top:15px; font-size:14px; padding-left:45%; }
+    .book-colophon { flex-wrap:wrap; margin:0 8%; }.book-colophon p { order:3; width:100%; padding-top:7px; }
+    .calendar-page { padding:45px 7% 100px; grid-template-columns:1fr; gap:30px; align-content:start; }
+    .calendar-header { padding:0; border:0; }.archive-label { margin-bottom:30px; }.chapter-label { margin-bottom:17px; }
+    .month-navigation { grid-template-columns:minmax(0,1fr) 38px 38px; gap:10px; align-items:end; }
+    .month-title { grid-column:1; grid-row:1; }.prev-month { grid-column:2; grid-row:1; }.next-month { grid-column:3; grid-row:1; }
+    .current-month { font-size:clamp(40px,8vw,62px); letter-spacing:-2px; }.current-year { font-size:8px; margin-top:13px; }.month-button { width:38px; }
+    .archive-inscription { min-height:85px; margin-top:27px; padding-top:18px; border-top:1px solid var(--rule); }
+    .archive-inscription blockquote { font-size:16px; max-width:260px; }.archive-inscription .botanical { width:38px; top:12px; right:12px; }
+    .archive-caption { display:none; }.calendar-body { padding-top:0; }.weekdays { padding-bottom:16px; margin-bottom:13px; }
+    .days { row-gap:5px; }.days span { height:49px; font-size:15px; }.days span.diary-day { width:37px; height:37px; margin:6px auto; }
+    .calendar-note { margin-top:17px; font-size:11px; }
+    .calendar-home { position:static; justify-self:start; grid-column:1; margin-top:0; }.archive-folio { display:none; }
+    .diary-page { padding:24px 7% 35px; }.entry-top { margin-bottom:42px; font-size:5px; letter-spacing:1px; }
+    .diary { display:block; max-width:550px; }.diary-date { display:inline-block; margin:0 0 26px; font-size:7px; }
+    .diary-title { font-size:clamp(35px,8vw,52px); margin-bottom:35px; }.diary-title::after { margin-top:25px; }
+    .diary-content { font-size:15px; line-height:2.05; }.diary-content p { margin-bottom:24px; }
+    .entry-marginalia { position:relative; padding-top:24px; margin-top:35px; border-top:1px solid var(--rule); min-height:115px; padding-right:75px; }.marginalia-mark { display:none; }
+    .entry-marginalia .botanical { position:absolute; right:10px; top:18px; width:35px; margin:0; }.entry-coda { font-size:16px; margin-top:28px; }
+    .entry-navigation { gap:15px; }.entry-navigation button { font-size:9px; }.entry-folio { margin-top:55px; }
+}
+@media (max-width:600px) {
+    .kept-section { display:block; padding-bottom:60px; }.section-index { margin-bottom:48px; }.kept-copy { padding:0 0 70px; }.kept-copy h2 { font-size:74px; }
+    .kept-copy .eyebrow { max-width:240px; }.kept-copy .botanical { right:0; bottom:20px; width:53px; }
+    .kept-photo { width:82%; margin:15px 0 0 auto; }.kept-photo img { height:355px; }.margin-line { padding-left:0; margin-top:42px; }
+    .intro-inner { width:92vw; }.intro-overline { font-size:6px; letter-spacing:2px; }.intro-undertext { font-size:10px; }
+}
+@media (max-width:360px) { .current-month { font-size:36px; }.month-navigation { grid-template-columns:minmax(0,1fr) 32px 32px; gap:6px; }.month-button { width:32px; }.days span.diary-day { width:34px; height:34px; margin:7.5px auto; }.cover-header nav button { letter-spacing:1.3px; font-size:6px; }.entry-top>span { letter-spacing:.7px; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; }.intro-screen { display:none; }.home { visibility:visible!important; } }
+
+/* =========================================
+   FROM DEDICATION TO COVER · ONE CONTINUOUS REVEAL
+========================================= */
+.intro-landscape { background-position:57% center; }
+.intro-inner { animation:dedicationDissolve .8s ease 7.05s forwards; }
+.intro-skip { animation:dedicationDissolve .6s ease 7.05s forwards; }
+body.intro-revealing .cover-photo { animation:forestDevelop 2.2s cubic-bezier(.22,.61,.36,1) both; }
+body.intro-revealing .home-content { animation:coverTypeAppear 1.4s ease .45s both; }
+body.intro-revealing .cover-header,
+body.intro-revealing .cover-footer { animation:coverTypeAppear 1.2s ease .85s both; }
+.intro-screen.intro-skipped { animation:introExit .9s ease 0s forwards; }
+.intro-skipped .intro-inner,
+.intro-skipped .intro-skip { animation:dedicationDissolve .3s ease 0s forwards; }
+@keyframes dedicationDissolve { to { opacity:0; transform:translateY(-5px); } }
+@keyframes forestDevelop { from { opacity:.65; filter:contrast(.82) brightness(1.18); } to { opacity:1; filter:contrast(1) brightness(1); } }
+@keyframes coverTypeAppear { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width:980px) { .intro-landscape { background-position:80% center; } }
+@media (prefers-reduced-motion:reduce) {
+    body.intro-revealing .cover-photo,
+    body.intro-revealing .home-content,
+    body.intro-revealing .cover-header,
+    body.intro-revealing .cover-footer { animation:none; opacity:1; filter:none; transform:none; }
+}
+
+/* =========================================
+   THE ARCHIVE · A PHOTOGRAPH IN THE PAPER
+========================================= */
+.calendar-page { background:#f7f7f4; isolation:isolate; }
+.calendar-atmosphere { position:fixed; inset:0; z-index:-2; pointer-events:none; overflow:hidden; opacity:.19; filter:grayscale(1) contrast(.82); }
+.calendar-atmosphere svg { display:block; width:100%; height:100%; }
+.calendar-page::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 52% 36%,rgba(247,247,244,.80) 5%,rgba(247,247,244,.45) 55%,rgba(247,247,244,.08)); }
+.calendar-page .botanical { color:#686e5b; opacity:.8; }
+.calendar-page .botanical g { stroke-width:1.05; }
+.archive-keepsake { width:135px; margin:30px 0 0 auto; padding:6px 6px 0; border:1px solid rgba(82,78,67,.16); background:rgba(247,245,239,.6); transform:rotate(-2deg); }
+.archive-keepsake img { width:100%; height:80px; object-fit:cover; object-position:center 65%; filter:grayscale(1); opacity:.72; }
+.archive-keepsake figcaption { padding:9px 1px; font:5px/1.7 var(--sans); letter-spacing:1.1px; color:var(--muted); }
+@media (max-width:980px) {
+    .calendar-atmosphere { opacity:.17; }
+    .calendar-page::before { background:linear-gradient(rgba(247,247,244,.25),rgba(247,247,244,.65) 50%,rgba(247,247,244,.12)); }
+    .archive-keepsake { width:98px; margin-top:23px; padding:4px 4px 0; }
+    .archive-keepsake img { height:57px; }
+    .archive-keepsake figcaption { font-size:4px; letter-spacing:.6px; padding:7px 0; }
+}
+
+/* Smooth, slightly irregular ink lettering for the private dedication. */
+.signature path { stroke:rgba(47,45,41,.92); stroke-linecap:round; stroke-linejoin:round; }
+.signature-en { width:100%; }
+.signature-it { width:96%; margin:12px auto 0; opacity:.82; }
+
+/* No rounded dash cap is visible before its own pen stroke starts. */
+.signature path {
+    opacity:0;
+    animation:writeDedication var(--duration) linear var(--delay) both, inkStart 1ms step-end var(--delay) both;
+}
+@keyframes inkStart { from { opacity:0; } to { opacity:1; } }
+.intro-landscape { background:var(--paper); }
+.home { --handwriting:"Segoe Print","Chalkboard SE","Bradley Hand","Comic Sans MS",cursive; }
+.cover-handwriting { display:block; width:100%; height:auto; overflow:visible; stroke:currentColor; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round; }
+.home h1 { width:clamp(230px,29vw,430px); margin-left:0; letter-spacing:0; }
+.home .cover-poem,.home .subtitle,.home .original-note,.home .margin-line,.home .book-colophon p {
+    font-family:var(--handwriting); font-style:normal; line-height:1.9;
+}
+.home .kept-copy h2 { font-family:var(--handwriting); font-size:clamp(45px,5vw,72px); letter-spacing:-2px; line-height:1.25; }
+.home .kept-copy h2 em { font-style:normal; }
+.home .wordmark { font-family:var(--handwriting); font-style:normal; }
+@media (max-width:600px) { .home h1 { width:min(72vw,290px); } .home .kept-copy h2 { font-size:53px; } .home .cover-poem { font-size:14px; } }

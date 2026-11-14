@@ -5,42 +5,58 @@
 
 // ---------- 页面元素 ----------
 
-const openButton = document.querySelector(".open-button");
-const home = document.querySelector(".home");
+const openButton =
+    document.querySelector(".open-button");
 
-const calendarPage = document.querySelector(".calendar-page");
-const daysContainer = document.querySelector(".days");
+const home =
+    document.querySelector(".home");
 
-const currentMonthTitle = document.querySelector(".current-month");
-const currentYearTitle = document.querySelector(".current-year");
+const calendarPage =
+    document.querySelector(".calendar-page");
 
-const prevMonthButton = document.querySelector(".prev-month");
-const nextMonthButton = document.querySelector(".next-month");
+const daysContainer =
+    document.querySelector(".days");
 
-const diaryPage = document.querySelector(".diary-page");
-const backButton = document.querySelector(".back-button");
+const currentMonthTitle =
+    document.querySelector(".current-month");
 
-const diaryDate = document.querySelector(".diary-date");
-const diaryTitle = document.querySelector(".diary-title");
-const diaryContent = document.querySelector(".diary-content");
+const currentYearTitle =
+    document.querySelector(".current-year");
+
+const prevMonthButton =
+    document.querySelector(".prev-month");
+
+const nextMonthButton =
+    document.querySelector(".next-month");
+
+const diaryPage =
+    document.querySelector(".diary-page");
+
+const backButton =
+    document.querySelector(".back-button");
+
+const diaryDate =
+    document.querySelector(".diary-date");
+
+const diaryTitle =
+    document.querySelector(".diary-title");
+
+const diaryContent =
+    document.querySelector(".diary-content");
 
 
 // ==========================================
-// 当前显示月份
-//
-// JavaScript 中月份从 0 开始：
-// January = 0
-// February = 1
-// ...
+// 当前月份
 // October = 9
 // ==========================================
 
 let currentYear = 2026;
 let currentMonth = 9;
+let currentDiaryKey = null;
 
 
 // ==========================================
-// 月份英文名称
+// 月份名称
 // ==========================================
 
 const monthNames = [
@@ -63,95 +79,116 @@ const monthNames = [
 // Jerry 的起点
 // ==========================================
 
-const jerryBeginning = new Date("2026-10-06T00:00:00");
+const jerryBeginning =
+    new Date(
+        "2026-10-06T00:00:00"
+    );
 
 
 // ==========================================
 // OPEN
-// 首页 → 日历
 // ==========================================
 
-openButton.addEventListener("click", function () {
+openButton.addEventListener(
+    "click",
+    function () {
 
-    // 首页开始淡出
-    home.classList.add("leave");
-
-
-    setTimeout(function () {
-
-        // 隐藏首页
-        home.style.display = "none";
+        home.inert = true;
+        home.classList.add("leave");
 
 
-        // 自动生成当前月份
-        renderCalendar();
+        setTimeout(
+            function () {
+
+                home.style.display =
+                    "none";
 
 
-        // 显示日历
-        calendarPage.classList.add("show");
+                window.scrollTo(0, 0);
+                renderCalendar();
+                calendarPage.inert = false;
 
-    }, 800);
+                calendarPage.inert = false;
+                calendarPage.classList.add(
+                    "show"
+                );
 
-});
+            },
+            800
+        );
+
+    }
+);
 
 
 // ==========================================
-// 自动生成日历
+// 生成日历
 // ==========================================
 
 function renderCalendar() {
+    // The classic edition has no lyric module; its appearance stays unchanged.
+    if (typeof updateArchiveNotes === "function") {
+        updateArchiveNotes(currentYear, currentMonth);
+    }
 
-    // 清空上一个月份
-    daysContainer.innerHTML = "";
 
+    daysContainer.innerHTML =
+        "";
 
-    // ---------- 显示月份和年份 ----------
 
     currentMonthTitle.textContent =
         monthNames[currentMonth];
+
 
     currentYearTitle.textContent =
         currentYear;
 
 
-    // ======================================
-    // 计算这个月第一天是星期几
-    // ======================================
+    // 本月第一天星期几
 
-    const firstDay = new Date(
-        currentYear,
-        currentMonth,
-        1
-    ).getDay();
+    const firstDay =
+        new Date(
+            currentYear,
+            currentMonth,
+            1
+        ).getDay();
 
 
-    // ======================================
-    // 计算这个月一共有多少天
-    // ======================================
+    // 本月总天数
 
-    const totalDays = new Date(
-        currentYear,
-        currentMonth + 1,
-        0
-    ).getDate();
+    const totalDays =
+        new Date(
+            currentYear,
+            currentMonth + 1,
+            0
+        ).getDate();
 
 
     // ======================================
-    // 月初空白格
+    // 月初空白
     // ======================================
 
-    for (let i = 0; i < firstDay; i++) {
+    for (
+        let i = 0;
+        i < firstDay;
+        i++
+    ) {
 
         const emptyDay =
-            document.createElement("span");
+            document.createElement(
+                "span"
+            );
 
-        daysContainer.appendChild(emptyDay);
+
+        daysContainer.appendChild(
+            emptyDay
+        );
 
     }
 
 
     // ======================================
-    // 创建这个月的每一天
+    // 日期
     // ======================================
 
     for (
@@ -160,85 +197,77 @@ function renderCalendar() {
         dayNumber++
     ) {
 
-        // 创建日期
+
         const day =
-            document.createElement("span");
+            document.createElement(
+                "span"
+            );
 
 
-        // 显示数字
-        day.textContent = dayNumber;
+        day.textContent =
+            dayNumber;
 
-
-        // ==================================
-        // 把月份变成两位数字
-        //
-        // 9 → 09
-        // 10 → 10
-        // ==================================
 
         const formattedMonth =
-            String(currentMonth + 1)
-                .padStart(2, "0");
+            String(
+                currentMonth + 1
+            ).padStart(
+                2,
+                "0"
+            );
 
-
-        // ==================================
-        // 把日期变成两位数字
-        //
-        // 6 → 06
-        // 15 → 15
-        // ==================================
 
         const formattedDay =
-            String(dayNumber)
-                .padStart(2, "0");
+            String(
+                dayNumber
+            ).padStart(
+                2,
+                "0"
+            );
 
-
-        // ==================================
-        // 组合完整日期
-        //
-        // 例如：
-        // 2026-10-06
-        // ==================================
 
         const dateKey =
             `${currentYear}-${formattedMonth}-${formattedDay}`;
 
 
-        // 当前这个日期
         const thisDate =
-            new Date(dateKey + "T00:00:00");
+            new Date(
+                dateKey +
+                "T00:00:00"
+            );
 
 
         // ==================================
-        // Jerry 出现以前的日期
-        // 变得更暗
+        // Jerry 以前
         // ==================================
 
-        if (thisDate < jerryBeginning) {
+        if (
+            thisDate <
+            jerryBeginning
+        ) {
 
-            day.classList.add("before-jerry");
+            day.classList.add(
+                "before-jerry"
+            );
 
         }
 
 
         // ==================================
-        // 检查这一天是否存在于 diaries.js
+        // 检查日记
         // ==================================
 
-        if (diaries[dateKey]) {
+        if (
+            typeof diaries !==
+            "undefined"
+            &&
+            diaries[dateKey]
+        ) {
 
-            const diary = diaries[dateKey];
 
+            const diary =
+                diaries[dateKey];
 
-            // ==================================
-            // 判断这一天是不是“待填写模板”
-            //
-            // 如果正文里还有：
-            //
-            // 今日内容待填写。
-            //
-            // 那么就认为这一天还没有真正写。
-            // ==================================
 
             const isPlaceholder =
                 diary.content.includes(
@@ -246,38 +275,45 @@ function renderCalendar() {
                 );
 
 
-            // ==================================
-            // 只有真正写完的日记
-            // 才会点亮日期
-            // ==================================
-
-            if (!isPlaceholder) {
-
-                day.classList.add("diary-day");
+            if (
+                !isPlaceholder
+            ) {
 
 
-                // ==============================
-                // 10 月 6 日
-                // Jerry 故事真正开始的地方
-                // ==============================
+                day.classList.add(
+                    "diary-day"
+                );
 
-                if (dateKey === "2026-10-06") {
 
-                    day.classList.add("first-day");
+                day.setAttribute("role", "button");
+                day.tabIndex = 0;
+                day.setAttribute("aria-label", `${dateKey} · ${diary.title}`);
+                day.addEventListener("keydown", function (event) {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        if (!pageTurnBusy) openDiary(dateKey);
+                    }
+                });
+
+                // 起点
+
+                if (
+                    dateKey ===
+                    "2026-10-06"
+                ) {
+
+                    day.classList.add(
+                        "first-day"
+                    );
 
                 }
 
-
-                // ==============================
-                // 点击日期
-                // 打开对应日记
-                // ==============================
 
                 day.addEventListener(
                     "click",
                     function () {
 
-                        openDiary(dateKey);
+                        if (!pageTurnBusy) openDiary(dateKey);
 
                     }
                 );
@@ -287,8 +323,9 @@ function renderCalendar() {
         }
 
 
-        // 最后把这一天加入日历
-        daysContainer.appendChild(day);
+        daysContainer.appendChild(
+            day
+        );
 
     }
 
@@ -296,85 +333,60 @@ function renderCalendar() {
 
 
 // ==========================================
-// 上一个月
+// 上个月
 // ==========================================
 
-prevMonthButton.addEventListener(
-    "click",
-    function () {
+prevMonthButton.addEventListener("click", function () {
+    turnMonth(-1);
+});
+nextMonthButton.addEventListener("click", function () {
+    turnMonth(1);
+});
 
-        currentMonth--;
-
-
-        // 如果从 January 再往前
-        // 就进入上一年的 December
-
-        if (currentMonth < 0) {
-
-            currentMonth = 11;
-
-            currentYear--;
-
-        }
-
-
-        // 重新生成日历
+function turnMonth(direction) {
+    const surfaces = [
+        document.querySelector(".month-title"),
+        document.querySelector(".calendar"),
+        document.querySelector(".archive-inscription"),
+        document.querySelector(".calendar-note")
+    ].filter(Boolean);
+    animatePageTurn(surfaces, direction, calendarPage, function () {
+        currentMonth += direction;
+        if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+        if (currentMonth > 11) { currentMonth = 0; currentYear++; }
         renderCalendar();
-
-    }
-);
-
-
-// ==========================================
-// 下一个月
-// ==========================================
-
-nextMonthButton.addEventListener(
-    "click",
-    function () {
-
-        currentMonth++;
-
-
-        // 如果从 December 再往后
-        // 就进入下一年的 January
-
-        if (currentMonth > 11) {
-
-            currentMonth = 0;
-
-            currentYear++;
-
-        }
-
-
-        // 重新生成日历
-        renderCalendar();
-
-    }
-);
+    });
+}
 
 
 // ==========================================
-// 打开某一天的日记
+// 打开日记
 // ==========================================
 
-function openDiary(dateKey) {
+function openDiary(
+    dateKey
+) {
 
-    // 获取这一天的日记
+
     const diary = diaries[dateKey];
+    if (!diary || diary.content.includes("今日内容待填写。")) return;
+    const switchingEntry = diaryPage.classList.contains("show");
+    currentDiaryKey = dateKey;
+    updateDiaryNavigation();
+    diaryPage.scrollTop = 0;
+    calendarPage.inert = true;
 
-
-    // ======================================
-    // 把日期转换成英文
-    //
-    // 例如：
-    // OCTOBER 06, 2026
-    // ======================================
 
     const date =
-        new Date(dateKey + "T00:00:00");
+        new Date(
+            dateKey +
+            "T00:00:00"
+        );
 
+
+    // BACK returns to the month of the diary currently being read.
+    currentYear = date.getFullYear();
+    currentMonth = date.getMonth();
 
     const formattedDate =
         date
@@ -389,98 +401,267 @@ function openDiary(dateKey) {
             .toUpperCase();
 
 
-    // 显示日期
     diaryDate.textContent =
         formattedDate;
 
 
-    // 显示标题
     diaryTitle.textContent =
         diary.title;
+    if (typeof updateEntryNotes === "function") {
+        updateEntryNotes(dateKey);
+    }
 
 
-    // ======================================
-    // 清空上一篇文章
-    // ======================================
+    diaryContent.innerHTML =
+        "";
 
-    diaryContent.innerHTML = "";
-
-
-    // ======================================
-    // 按照换行拆分正文
-    // ======================================
 
     const paragraphs =
         diary.content
             .trim()
             .split("\n")
-            .filter(function (paragraph) {
+            .filter(
+                function (
+                    paragraph
+                ) {
 
-                return paragraph.trim() !== "";
+                    return (
+                        paragraph
+                            .trim()
+                        !== ""
+                    );
 
-            });
+                }
+            );
 
-
-    // ======================================
-    // 自动把每一段变成 <p>
-    // ======================================
 
     paragraphs.forEach(
-        function (paragraph) {
+        function (
+            paragraph
+        ) {
+
 
             const p =
-                document.createElement("p");
+                document.createElement(
+                    "p"
+                );
 
 
             p.textContent =
                 paragraph.trim();
 
 
-            diaryContent.appendChild(p);
+            diaryContent.appendChild(
+                p
+            );
 
         }
     );
 
 
-    // ======================================
-    // 日历淡出
-    // ======================================
-
-    calendarPage.classList.remove("show");
+    calendarPage.classList.remove(
+        "show"
+    );
 
 
-    // ======================================
-    // 日记出现
-    // ======================================
+    if (switchingEntry) {
+        diaryPage.scrollTop = 0;
+        diaryTitle.focus({ preventScroll: true });
+        return;
+    }
 
-    setTimeout(function () {
+    setTimeout(
+        function () {
 
-        diaryPage.classList.add("show");
+            diaryPage.inert = false;
+            diaryPage.classList.add(
+                "show"
+            );
 
-    }, 500);
+        },
+        500
+    );
 
 }
 
 
 // ==========================================
 // BACK
-// 日记 → 日历
 // ==========================================
 
 backButton.addEventListener(
     "click",
     function () {
 
-        // 日记淡出
-        diaryPage.classList.remove("show");
+
+        if (pageTurnBusy) return;
+        diaryPage.inert = true;
+        renderCalendar();
+        diaryPage.classList.remove(
+            "show"
+        );
 
 
-        setTimeout(function () {
+        setTimeout(
+            function () {
 
-            // 日历重新出现
-            calendarPage.classList.add("show");
+                calendarPage.inert = false;
+                calendarPage.classList.add(
+                    "show"
+                );
 
-        }, 500);
+            },
+            500
+        );
 
     }
 );
+// ==========================================
+// Opening runs once per page load, never on navigation.
+// ==========================================
+const intro = document.querySelector(".intro-screen");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let introSkipped = false;
+function beginIntroReveal() {
+    if (!intro.hidden) document.body.classList.add("intro-revealing");
+}
+function finishIntro() {
+    if (intro.hidden) return;
+    intro.hidden = true;
+    home.inert = false;
+    document.body.classList.add("intro-finished");
+    if (introSkipped) openButton.focus({ preventScroll: true });
+}
+intro.addEventListener("animationstart", function (event) {
+    if (event.target === intro && event.animationName === "introExit") beginIntroReveal();
+});
+intro.addEventListener("animationend", function (event) {
+    if (event.target === intro && event.animationName === "introExit") finishIntro();
+});
+document.querySelector(".intro-skip").addEventListener("click", function () {
+    introSkipped = true;
+    if (reducedMotion.matches) finishIntro();
+    else {
+        beginIntroReveal();
+        intro.classList.add("intro-skipped");
+    }
+});
+if (reducedMotion.matches) finishIntro();
+reducedMotion.addEventListener("change", function (event) {
+    if (event.matches) finishIntro();
+});
+// Fallback when a browser suppresses animation events.
+setTimeout(beginIntroReveal, 7250);
+setTimeout(finishIntro, 10000);
+
+// Return to the cover without replaying the opening.
+const coverButton = document.createElement("button");
+coverButton.className = "calendar-home";
+coverButton.textContent = "← COVER";
+calendarPage.appendChild(coverButton);
+coverButton.addEventListener("click", function () {
+    if (pageTurnBusy) return;
+    calendarPage.classList.remove("show");
+    calendarPage.inert = true;
+    home.style.display = "block";
+    home.inert = false;
+    requestAnimationFrame(function () { home.classList.remove("leave"); });
+    window.scrollTo(0, 0);
+    openButton.focus({ preventScroll: true });
+});
+
+// ==========================================
+// Read the previous / next completed entry.
+// No placeholder dates; no wrapping at either end.
+// ==========================================
+function completedDiaryDates() {
+    return Object.keys(diaries).filter(function (key) {
+        const content = diaries[key].content;
+        return typeof content === "string" && content.trim() !== "" &&
+            !content.includes("今日内容待填写。");
+    }).sort();
+}
+
+function updateDiaryNavigation() {
+    const previous = document.querySelector(".entry-previous");
+    const next = document.querySelector(".entry-next");
+    if (!previous || !next) return; // Original comparison page has no new controls.
+    const dates = completedDiaryDates();
+    const index = dates.indexOf(currentDiaryKey);
+    const previousDate = dates[index - 1];
+    const nextDate = dates[index + 1];
+    previous.disabled = !previousDate;
+    next.disabled = !nextDate;
+    previous.textContent = previousDate ? "← 上一篇 · " + previousDate : "← 已到第一篇";
+    next.textContent = nextDate ? "下一篇 · " + nextDate + " →" : "已到最后一篇 →";
+}
+
+function moveDiary(direction) {
+    const dates = completedDiaryDates();
+    const index = dates.indexOf(currentDiaryKey);
+    if (index < 0) return;
+    const destination = dates[index + direction];
+    if (destination) {
+        animatePageTurn([document.querySelector(".diary")], direction, diaryPage, function () {
+            openDiary(destination);
+        });
+    }
+}
+
+document.querySelector(".entry-previous")?.addEventListener("click", function () {
+    moveDiary(-1);
+});
+document.querySelector(".entry-next")?.addEventListener("click", function () {
+    moveDiary(1);
+});
+
+// ==========================================
+// Page turns: old sheet recedes, new sheet settles.
+// Background and navigation stay still. Ignore repeated taps during a turn.
+// ==========================================
+let pageTurnBusy = false;
+async function animatePageTurn(surfaces, direction, page, update) {
+    if (pageTurnBusy) return;
+    if (reducedMotion.matches || !document.querySelector(".storybook-cover") ||
+        !surfaces[0] || typeof surfaces[0].animate !== "function") {
+        update();
+        return;
+    }
+    pageTurnBusy = true;
+    page.setAttribute("aria-busy", "true");
+    const narrow = window.matchMedia("(max-width: 600px)").matches;
+    const angle = narrow ? 4 : 7;
+    const travel = narrow ? 8 : 16;
+    let updated = false;
+    const active = [];
+    function play(frames, duration) {
+        return Promise.all(surfaces.map(function (surface) {
+            const animation = surface.animate(frames, {
+                duration: duration,
+                easing: "cubic-bezier(.22,.61,.36,1)",
+                fill: "both"
+            });
+            active.push(animation);
+            return animation.finished.catch(function () {});
+        }));
+    }
+    try {
+        await play([
+            { opacity: 1, transform: "perspective(1200px) rotateY(0deg) translateX(0)", filter: "brightness(1)" },
+            { opacity: 0, transform: `perspective(1200px) rotateY(${-direction * angle}deg) translateX(${-direction * travel}px)`, filter: "brightness(.72)" }
+        ], 170);
+        updated = true;
+        update();
+        active.forEach(function (animation) { animation.cancel(); });
+        active.length = 0;
+        await play([
+            { opacity: 0, transform: `perspective(1200px) rotateY(${direction * angle}deg) translateX(${direction * travel}px)`, filter: "brightness(.82)" },
+            { opacity: 1, transform: "perspective(1200px) rotateY(0deg) translateX(0)", filter: "brightness(1)" }
+        ], 280);
+    } finally {
+        active.forEach(function (animation) { animation.cancel(); });
+        if (!updated) update();
+        page.removeAttribute("aria-busy");
+        pageTurnBusy = false;
+    }
+}

@@ -70,6 +70,7 @@
                 <button class="month-button next-month" type="button" aria-label="下个月">→</button>
             </div>
             <figure class="archive-inscription"><svg class="botanical" viewBox="0 0 120 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" stroke-width=".8" stroke-linecap="round"><path d="M 49 182 C 55 133 46 87 66 18 M 54 146 L 31 119 M 53 120 L 79 91 M 55 91 L 36 68 M 60 62 L 81 39"/><path d="M 31 119 C 10 118 12 98 17 94 C 30 95 36 106 31 119 Z M 79 91 C 99 87 102 70 97 64 C 85 67 76 80 79 91 Z M 36 68 C 18 66 18 51 23 46 C 34 47 41 59 36 68 Z M 81 39 C 96 33 94 18 90 15 C 80 19 76 29 81 39 Z M 66 18 C 59 10 63 3 68 2 C 76 9 73 17 66 18 Z"/></g></svg><blockquote>The light leaves early.<br>Some things stay.</blockquote></figure>
+            <button class="writings-entry" type="button">文思泉涌 <span aria-hidden="true">↗</span><small>那些需要慢慢写下的话</small></button>
             <p class="archive-caption">A small circle holds a written day.<br>Begin wherever you like.</p>
         </header>
         <div class="calendar-body">
@@ -93,6 +94,18 @@
         </article>
         <footer class="entry-folio">A BOOK OF ORDINARY DAYS <span>J.</span></footer>
     </section>
+    <section class="writings-page" aria-label="文思泉涌" inert>
+        <button class="writings-back text-link" type="button">← 返回日历</button>
+        <header class="writings-heading"><p class="eyebrow">JERRY / LOOSE LEAVES</p><h2>文思泉涌</h2><p>有些话，需要一整页来安放。</p></header>
+        <div class="writings-grid"></div>
+        <p class="writings-footnote">这里将收录日记之外的长篇文字。</p>
+    </section>
+    <section class="longread-page" aria-label="长文章阅读" inert>
+        <button class="longread-back text-link" type="button">← 返回文思泉涌</button>
+        <article class="longread"><p class="eyebrow">JERRY / LOOSE LEAVES</p><h2 tabindex="-1"></h2><div class="longread-content"></div></article>
+    </section>
+    <script src="articles.js"></script>
+    <script src="writings.js" defer></script>
     <script src="diaries.js"></script>
     <script src="story-notes.js"></script>
     <script src="script.js"></script>

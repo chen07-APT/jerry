@@ -236,3 +236,41 @@ body.intro-revealing .cover-footer { animation:coverTypeAppear 1.2s ease .85s bo
 .home .kept-copy h2 em { font-style:normal; }
 .home .wordmark { font-family:var(--handwriting); font-style:normal; }
 @media (max-width:600px) { .home h1 { width:min(72vw,290px); } .home .kept-copy h2 { font-size:53px; } .home .cover-poem { font-size:14px; } }
+
+/* Embedded letter: keep its original prose paragraphs distinct from short diary lines. */
+.diary-content p.diary-essay {
+    font-family:"SimHei","Heiti SC","Microsoft YaHei",sans-serif;
+    font-style:italic;
+    font-weight:600;
+    line-height:2.15;
+    color:#3a3a36;
+    padding-left:18px;
+    border-left:1px solid rgba(70,70,60,.23);
+    margin-bottom:23px;
+    overflow-wrap:anywhere;
+}
+@media (max-width:600px) { .diary-content p.diary-essay { padding-left:13px; } }
+
+/* Loose leaves: independent of the changing calendar sheets. */
+.writings-entry { display:block; width:100%; text-align:left; margin:26px 0 0; padding:17px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); font:20px var(--serif); letter-spacing:2px; }
+.writings-entry>span { float:right; font-size:15px; }
+.writings-entry small { display:block; margin-top:10px; font:10px/1.7 var(--sans); letter-spacing:1px; color:var(--muted); }
+.writings-page,.longread-page { position:fixed; inset:0; z-index:8; height:100dvh; overflow-y:auto; background:var(--paper); padding:35px max(26px,calc((100vw - 1040px)/2)) 70px; opacity:0; visibility:hidden; transition:opacity .45s ease; }
+.writings-page.show,.longread-page.show { opacity:1; visibility:visible; }
+.writings-back,.longread-back { margin-top:0; font-size:9px; letter-spacing:1px; }
+.writings-heading { margin:65px 0 52px; }
+.writings-heading h2 { font:400 clamp(37px,5vw,62px)/1.3 var(--serif); margin:23px 0; letter-spacing:4px; }
+.writings-heading>p:last-child { font:14px/1.9 var(--serif); color:var(--muted); }
+.writings-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+.writing-card { min-height:195px; padding:25px 23px; border:1px solid var(--rule); text-align:left; transition:background .4s,border-color .4s; }
+.writing-card:hover { background:rgba(116,118,101,.05); border-color:var(--muted); }
+.writing-card>span { display:block; color:var(--muted); font:italic 16px var(--serif); }
+.writing-card strong { display:block; margin:28px 0 25px; font:400 20px/1.7 var(--serif); overflow-wrap:anywhere; }
+.writing-card small { font:9px var(--sans); color:var(--muted); }
+.writings-footnote { margin-top:45px; color:var(--muted); font:11px/1.9 var(--sans); }
+.longread { max-width:610px; margin:65px auto 0; }
+.longread h2 { font:400 clamp(32px,4vw,49px)/1.4 var(--serif); margin:25px 0 42px; overflow-wrap:anywhere; }
+.longread-content { font:16px/2.2 var(--sans); color:#494943; }
+.longread-content p { margin-bottom:27px; }
+.article-placeholder { color:var(--muted); border-top:1px solid var(--rule); padding-top:25px; }
+@media(max-width:700px) { .writings-grid { grid-template-columns:1fr; gap:16px; } .writing-card { min-height:140px; padding:21px; } .writing-card strong { margin:18px 0; } .writings-heading { margin-top:43px; } .longread { margin-top:45px; } .longread-content { font-size:15px; } }

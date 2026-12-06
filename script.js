@@ -451,6 +451,11 @@ function openDiary(
                 paragraph.trim();
 
 
+            const paragraphIndex = diaryContent.children.length;
+            if (diary.essayParagraphs && paragraphIndex >= diary.essayParagraphs[0] && paragraphIndex < diary.essayParagraphs[1]) {
+                p.classList.add("diary-essay");
+            }
+
             diaryContent.appendChild(
                 p
             );
@@ -470,17 +475,8 @@ function openDiary(
         return;
     }
 
-    setTimeout(
-        function () {
-
-            diaryPage.inert = false;
-            diaryPage.classList.add(
-                "show"
-            );
-
-        },
-        500
-    );
+    diaryPage.inert = false;
+    diaryPage.classList.add("show");
 
 }
 
@@ -489,33 +485,27 @@ function openDiary(
 // BACK
 // ==========================================
 
-backButton.addEventListener(
-    "click",
-    function () {
+backButton.addEventListener("click", restoreCalendar);
 
-
-        if (pageTurnBusy) return;
+function cancelPageTurn() {
+    pageTurnEpoch++;
+    pageTurnAnimations.forEach(function (animation) { animation.cancel(); });
+    pageTurnAnimations.clear();
+    pageTurnBusy = false;
+    calendarPage.removeAttribute("aria-busy");
+    diaryPage.removeAttribute("aria-busy");
+}
+function restoreCalendar() {
+    cancelPageTurn();
+    try { renderCalendar(); }
+    finally {
+        calendarPage.inert = false;
+        calendarPage.classList.add("show");
         diaryPage.inert = true;
-        renderCalendar();
-        diaryPage.classList.remove(
-            "show"
-        );
-
-
-        setTimeout(
-            function () {
-
-                calendarPage.inert = false;
-                calendarPage.classList.add(
-                    "show"
-                );
-
-            },
-            500
-        );
-
+        diaryPage.classList.remove("show");
     }
-);
+}
+
 // ==========================================
 // Opening runs once per page load, never on navigation.
 // ==========================================
@@ -620,6 +610,8 @@ document.querySelector(".entry-next")?.addEventListener("click", function () {
 // Background and navigation stay still. Ignore repeated taps during a turn.
 // ==========================================
 let pageTurnBusy = false;
+let pageTurnEpoch = 0;
+const pageTurnAnimations = new Set();
 async function animatePageTurn(surfaces, direction, page, update) {
     if (pageTurnBusy) return;
     if (reducedMotion.matches || !document.querySelector(".storybook-cover") ||
@@ -627,6 +619,7 @@ async function animatePageTurn(surfaces, direction, page, update) {
         update();
         return;
     }
+    const turnEpoch = ++pageTurnEpoch;
     pageTurnBusy = true;
     page.setAttribute("aria-busy", "true");
     const narrow = window.matchMedia("(max-width: 600px)").matches;
@@ -642,6 +635,7 @@ async function animatePageTurn(surfaces, direction, page, update) {
                 fill: "both"
             });
             active.push(animation);
+            pageTurnAnimations.add(animation);
             return animation.finished.catch(function () {});
         }));
     }
@@ -650,18 +644,22 @@ async function animatePageTurn(surfaces, direction, page, update) {
             { opacity: 1, transform: "perspective(1200px) rotateY(0deg) translateX(0)", filter: "brightness(1)" },
             { opacity: 0, transform: `perspective(1200px) rotateY(${-direction * angle}deg) translateX(${-direction * travel}px)`, filter: "brightness(.72)" }
         ], 170);
+        if (turnEpoch !== pageTurnEpoch) return;
         updated = true;
         update();
-        active.forEach(function (animation) { animation.cancel(); });
+        active.forEach(function (animation) { animation.cancel(); pageTurnAnimations.delete(animation); });
         active.length = 0;
         await play([
             { opacity: 0, transform: `perspective(1200px) rotateY(${direction * angle}deg) translateX(${direction * travel}px)`, filter: "brightness(.82)" },
             { opacity: 1, transform: "perspective(1200px) rotateY(0deg) translateX(0)", filter: "brightness(1)" }
         ], 280);
     } finally {
-        active.forEach(function (animation) { animation.cancel(); });
-        if (!updated) update();
-        page.removeAttribute("aria-busy");
-        pageTurnBusy = false;
+        active.forEach(function (animation) { animation.cancel(); pageTurnAnimations.delete(animation); });
+        active.forEach(function (animation) { pageTurnAnimations.delete(animation); });
+        if (turnEpoch === pageTurnEpoch) {
+            if (!updated) update();
+            page.removeAttribute("aria-busy");
+            pageTurnBusy = false;
+        }
     }
 }

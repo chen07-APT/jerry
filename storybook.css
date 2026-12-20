@@ -18,7 +18,7 @@ img { max-width:100%; display:block; }
 .botanical { width:80px; height:auto; color:var(--moss); }
 
 /* DEDICATION */
-.intro-screen { position:fixed; inset:0; display:grid; place-items:center; z-index:100; background:var(--paper); overflow:hidden; animation:introExit 1.8s cubic-bezier(.4,0,.2,1) 7.25s forwards; }
+.intro-screen { position:fixed; inset:0; display:grid; place-items:center; z-index:100; background:var(--paper); overflow:hidden; animation:none; }
 .intro-screen[hidden] { display:none; }
 .intro-landscape { position:absolute; inset:0; background:linear-gradient(rgba(237,234,228,.88),rgba(237,234,228,.88)),url("assets/woodland-cover.webp") center/cover; }
 .intro-inner { position:relative; width:min(84vw,820px); text-align:center; }
@@ -28,7 +28,7 @@ img { max-width:100%; display:block; }
 .signature path { fill:none; stroke:rgba(51,49,46,.85); stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; animation:writeDedication var(--duration) linear var(--delay) both; }
 .intro-undertext { margin-top:28px; font:italic 12px var(--serif); color:var(--muted); animation:develop .9s ease 6.8s both; }
 .intro-skip { position:absolute; right:30px; bottom:26px; min-height:44px; padding:12px 4px; font-size:8px; letter-spacing:2px; color:var(--muted); }
-@keyframes writeDedication { to { stroke-dashoffset:0; } }
+@keyframes writeDedication { 0% { opacity:0; stroke-dashoffset:var(--pen-length,1); } .2% { opacity:1; } 100% { opacity:1; stroke-dashoffset:0; } }
 @keyframes introExit { to { opacity:0; visibility:hidden; } }
 @keyframes develop { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 body:not(.intro-revealing):not(.intro-finished) .home { visibility:hidden; }
@@ -174,8 +174,8 @@ h1 { font:italic 400 clamp(120px,13vw,205px)/.8 var(--serif); letter-spacing:-9p
    FROM DEDICATION TO COVER · ONE CONTINUOUS REVEAL
 ========================================= */
 .intro-landscape { background-position:57% center; }
-.intro-inner { animation:dedicationDissolve .8s ease 7.05s forwards; }
-.intro-skip { animation:dedicationDissolve .6s ease 7.05s forwards; }
+.intro-exiting .intro-inner { animation:dedicationDissolve .8s ease forwards; }
+.intro-exiting .intro-skip { animation:dedicationDissolve .6s ease forwards; }
 body.intro-revealing .cover-photo { animation:forestDevelop 2.2s cubic-bezier(.22,.61,.36,1) both; }
 body.intro-revealing .home-content { animation:coverTypeAppear 1.4s ease .45s both; }
 body.intro-revealing .cover-header,
@@ -222,7 +222,9 @@ body.intro-revealing .cover-footer { animation:coverTypeAppear 1.2s ease .85s bo
 /* No rounded dash cap is visible before its own pen stroke starts. */
 .signature path {
     opacity:0;
-    animation:writeDedication var(--duration) linear var(--delay) both, inkStart 1ms step-end var(--delay) both;
+    stroke-dasharray:var(--pen-length,1) var(--pen-length,1);
+    stroke-dashoffset:var(--pen-length,1);
+    animation:writeDedication var(--duration) linear var(--delay) both;
 }
 @keyframes inkStart { from { opacity:0; } to { opacity:1; } }
 .intro-landscape { background:var(--paper); }
@@ -274,3 +276,6 @@ body.intro-revealing .cover-footer { animation:coverTypeAppear 1.2s ease .85s bo
 .longread-content p { margin-bottom:27px; }
 .article-placeholder { color:var(--muted); border-top:1px solid var(--rule); padding-top:25px; }
 @media(max-width:700px) { .writings-grid { grid-template-columns:1fr; gap:16px; } .writing-card { min-height:140px; padding:21px; } .writing-card strong { margin:18px 0; } .writings-heading { margin-top:43px; } .longread { margin-top:45px; } .longread-content { font-size:15px; } }
+
+.intro-screen.intro-exiting { animation:introExit 1.8s cubic-bezier(.4,0,.2,1) forwards; }
+.intro-screen.intro-skipped { animation-duration:.9s; }

@@ -512,6 +512,18 @@ function restoreCalendar() {
 const intro = document.querySelector(".intro-screen");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let introSkipped = false;
+// Physical SVG lengths avoid normalized dash differences in mobile renderers.
+document.querySelectorAll(".signature path").forEach(function (path) {
+    const length = path.getTotalLength();
+    path.removeAttribute("pathLength");
+    path.style.setProperty("--pen-length", String(length));
+});
+function startIntroExit() {
+    if (intro.hidden || intro.classList.contains("intro-exiting")) return;
+    beginIntroReveal();
+    intro.classList.add("intro-exiting");
+}
+
 function beginIntroReveal() {
     if (!intro.hidden) document.body.classList.add("intro-revealing");
 }
@@ -541,8 +553,15 @@ reducedMotion.addEventListener("change", function (event) {
     if (event.matches) finishIntro();
 });
 // Fallback when a browser suppresses animation events.
-setTimeout(beginIntroReveal, 7250);
-setTimeout(finishIntro, 10000);
+// Wait for every stroke, then hold the complete dedication before fading.
+const penAnimations = Array.from(document.querySelectorAll(".signature path"))
+    .flatMap(function (path) { return path.getAnimations(); });
+Promise.all(penAnimations.map(function (animation) {
+    return animation.finished.catch(function () {});
+})).then(function () {
+    if (!intro.hidden && !introSkipped) setTimeout(startIntroExit, 1000);
+});
+setTimeout(startIntroExit, 20000);
 
 // Return to the cover without replaying the opening.
 const coverButton = document.createElement("button");
